@@ -1,0 +1,48 @@
+import { SRC } from '../lib/sources'
+import type { Source } from '../lib/types'
+
+export interface Topic { id: string; icon: string; en: string; ta: string; keys: RegExp; pointsEn: string[]; pointsTa: string[]; sources: Source[]; prepared: string }
+const P = 'Content prepared Nov 2026 for this prototype; awaiting clinical review'
+export const TOPICS: Topic[] = [
+  { id: 'diabetes', icon: '🩸', en: 'Diabetes awareness', ta: 'நீரிழிவு விழிப்புணர்வு', keys: /diabet|sugar|சர்க்கரை|நீரிழிவு|hba1c|glucose|madhumeh|मधुमेह/i,
+    pointsEn: ['Diabetes means blood sugar stays higher than normal over time.', 'Common signs: frequent urination, more thirst, tiredness, slow-healing wounds – many people have no signs at all.', 'Regular screening is offered free at many Government health centres for adults 30+.', 'Healthy food, regular activity, and taking medicines exactly as your doctor advises help control it.', 'Never start, stop, or change diabetes medicine on your own.'],
+    pointsTa: ['நீரிழிவு என்பது இரத்தத்தில் சர்க்கரை அளவு நீண்ட காலம் அதிகமாக இருப்பது.', 'அடிக்கடி சிறுநீர் கழித்தல், அதிக தாகம், சோர்வு, புண் மெதுவாக ஆறுதல் – பலருக்கு எந்த அறிகுறியும் இருக்காது.', '30 வயதுக்கு மேற்பட்டோருக்கு பல அரசு சுகாதார நிலையங்களில் இலவச பரிசோதனை உண்டு.', 'சரியான உணவு, உடற்பயிற்சி, மருத்துவர் சொன்னபடி மருந்து – கட்டுப்பாட்டுக்கு உதவும்.', 'மருத்துவரைக் கேட்காமல் மருந்தை நிறுத்தவோ மாற்றவோ வேண்டாம்.'],
+    sources: [SRC.WHO_FS, SRC.ICMR, SRC.MOHFW], prepared: P },
+  { id: 'bp', icon: '💓', en: 'Blood pressure awareness', ta: 'இரத்த அழுத்த விழிப்புணர்வு', keys: /blood pressure|\bbp\b|hypertension|ரத்த அழுத்த|இரத்த அழுத்த|பிபி/i,
+    pointsEn: ['High blood pressure often has no symptoms – the only way to know is to measure it.', 'Measure after sitting quietly for 5 minutes, arm supported at heart level.', 'One high reading is not a diagnosis; doctors confirm with repeated readings.', 'Less salt, regular activity, no tobacco and limiting alcohol help.', 'Sudden severe headache, chest pain, breathlessness or weakness with high BP needs emergency care (112).'],
+    pointsTa: ['உயர் இரத்த அழுத்தம் பெரும்பாலும் அறிகுறி இல்லாமல் இருக்கும் – அளந்தால் மட்டுமே தெரியும்.', '5 நிமிடம் அமைதியாக அமர்ந்த பின் அளக்கவும்.', 'ஒரு முறை அதிகமாக இருந்தால் அது நோயறிதல் அல்ல; மருத்துவர் பலமுறை அளந்து உறுதி செய்வார்.', 'உப்பைக் குறைத்தல், உடற்பயிற்சி, புகையிலை தவிர்த்தல் உதவும்.', 'அதிக BP உடன் கடும் தலைவலி, நெஞ்சு வலி, மூச்சுத் திணறல் இருந்தால் உடனே 112.'],
+    sources: [SRC.WHO_FS, SRC.ICMR, SRC.NHS], prepared: P },
+  { id: 'heart', icon: '❤️', en: 'Heart health', ta: 'இதய ஆரோக்கியம்', keys: /heart|இதய|cardiac|cholesterol|கொழுப்பு/i,
+    pointsEn: ['Chest pain, pressure, or pain spreading to arm/jaw with sweating can be a heart attack – call 112 immediately.', 'Control BP, sugar and cholesterol as advised by your doctor.', 'Avoid tobacco in any form.', 'Aim for regular physical activity and plenty of vegetables, fruits and whole grains.'],
+    pointsTa: ['நெஞ்சு வலி, அழுத்தம், கை/தாடைக்குப் பரவும் வலி, வியர்வை – மாரடைப்பாக இருக்கலாம்; உடனே 112.', 'BP, சர்க்கரை, கொழுப்பை மருத்துவர் ஆலோசனைப்படி கட்டுப்படுத்துங்கள்.', 'எந்த வடிவிலும் புகையிலை வேண்டாம்.', 'தொடர்ந்து உடற்பயிற்சி, காய்கறி, பழங்கள், முழு தானியங்கள்.'],
+    sources: [SRC.WHO_FS, SRC.MOHFW], prepared: P },
+  { id: 'pregnancy', icon: '🤰', en: 'Pregnancy care', ta: 'கர்ப்பகால பராமரிப்பு', keys: /pregnan|கர்ப்ப|antenatal|garbh|गर्भ/i,
+    pointsEn: ['Register the pregnancy early at your nearest health centre for antenatal check-ups.', 'Attend all scheduled check-ups and tests.', 'Take only supplements/medicines advised by your health worker or doctor.', 'Danger signs – bleeding, severe headache, blurred vision, fits, severe abdominal pain, reduced baby movements, high fever: go to hospital immediately / call 108 or 112.'],
+    pointsTa: ['கர்ப்பத்தை அருகிலுள்ள சுகாதார நிலையத்தில் முன்கூட்டியே பதிவு செய்யுங்கள்.', 'அனைத்து பரிசோதனைகளுக்கும் செல்லுங்கள்.', 'சுகாதாரப் பணியாளர்/மருத்துவர் சொன்ன மருந்துகளை மட்டும் எடுங்கள்.', 'அபாய அறிகுறிகள் – இரத்தப்போக்கு, கடும் தலைவலி, பார்வை மங்கல், வலிப்பு, கடும் வயிற்று வலி, குழந்தை அசைவு குறைதல்: உடனே மருத்துவமனை / 108 / 112.'],
+    sources: [SRC.WHO, SRC.MOHFW], prepared: P },
+  { id: 'child', icon: '👶', en: 'Child health', ta: 'குழந்தை நலம்', keys: /child|baby|infant|குழந்தை|vaccin|தடுப்பூசி/i,
+    pointsEn: ['Follow the national immunisation schedule – ask your health centre for the vaccination card.', 'Exclusive breastfeeding for the first 6 months is recommended by WHO.', 'Danger signs in a child – not feeding, very sleepy, fits, fast breathing, high fever: seek care immediately.', 'ORS and continued feeding help in diarrhoea; see a health worker.'],
+    pointsTa: ['தேசிய தடுப்பூசி அட்டவணையைப் பின்பற்றுங்கள்.', 'முதல் 6 மாதம் தாய்ப்பால் மட்டும் – WHO பரிந்துரை.', 'அபாய அறிகுறிகள் – பால் குடிக்காமை, அதிக தூக்கம், வலிப்பு, வேகமான மூச்சு, அதிக காய்ச்சல்: உடனே மருத்துவ உதவி.', 'வயிற்றுப்போக்கில் ORS மற்றும் உணவைத் தொடருங்கள்; சுகாதாரப் பணியாளரை அணுகுங்கள்.'],
+    sources: [SRC.WHO, SRC.MOHFW], prepared: P },
+  { id: 'nutrition', icon: '🥗', en: 'Nutrition', ta: 'ஊட்டச்சத்து', keys: /nutrition|diet|food|உணவு|ஊட்டச்சத்து|சாப்பாடு|saapadu/i,
+    pointsEn: ['Fill half the plate with vegetables and fruits; include dal, pulses, millets and whole grains.', 'Limit salt, sugar and deep-fried foods.', 'Drink safe, clean water.', 'People with medical conditions should follow their doctor/dietitian advice.'],
+    pointsTa: ['தட்டில் பாதி காய்கறி, பழங்கள்; பருப்பு, சிறுதானியங்கள், முழு தானியங்கள் சேர்க்கவும்.', 'உப்பு, சர்க்கரை, எண்ணெயில் பொரித்த உணவைக் குறைக்கவும்.', 'சுத்தமான குடிநீர் அருந்துங்கள்.', 'நோய் உள்ளவர்கள் மருத்துவர்/உணவியல் நிபுணர் ஆலோசனையைப் பின்பற்றவும்.'],
+    sources: [SRC.WHO_FS, SRC.ICMR], prepared: P },
+  { id: 'elderly', icon: '🧓', en: 'Elderly healthcare', ta: 'முதியோர் நலம்', keys: /elder|old age|senior|முதிய|வயதான|பாட்டி|தாத்தா/i,
+    pointsEn: ['Prevent falls: good lighting, non-slip mats, support rails.', 'Keep an updated list of medicines and show it at every visit.', 'Regular eye, hearing, BP and sugar checks.', 'Stay socially connected and physically active as able.'],
+    pointsTa: ['விழுவதைத் தடுக்க: நல்ல வெளிச்சம், வழுக்காத பாய், பிடிமானக் கம்பிகள்.', 'மருந்துப் பட்டியலை ஒவ்வொரு முறையும் மருத்துவரிடம் காட்டுங்கள்.', 'கண், காது, BP, சர்க்கரை பரிசோதனைகள்.', 'இயன்றவரை சுறுசுறுப்பாகவும் மற்றவர்களுடன் தொடர்பிலும் இருங்கள்.'],
+    sources: [SRC.WHO, SRC.MOHFW], prepared: P },
+  { id: 'mental', icon: '🧠', en: 'Mental wellness', ta: 'மன நலம்', keys: /mental|stress|anxiety|depress|tension|மன|கவலை|மன அழுத்த/i,
+    pointsEn: ['Feeling low, worried or unable to sleep for weeks is common and treatable.', 'Talk to someone you trust; call Tele-MANAS 14416 (free, 24×7, many languages).', 'Regular sleep, activity and limiting alcohol help.', 'If you have thoughts of harming yourself, call 112 or 14416 now.'],
+    pointsTa: ['வாரக்கணக்கில் மனச்சோர்வு, கவலை, தூக்கமின்மை – இது பொதுவானது, சிகிச்சை உண்டு.', 'நம்பிக்கையானவரிடம் பேசுங்கள்; Tele-MANAS 14416 (இலவசம், 24×7).', 'சீரான தூக்கம், உடற்பயிற்சி உதவும்.', 'உங்களைக் காயப்படுத்தும் எண்ணம் இருந்தால் உடனே 112 அல்லது 14416.'],
+    sources: [SRC.TELEMANAS, SRC.WHO_FS], prepared: P },
+  { id: 'prevent', icon: '🛡️', en: 'Preventive health', ta: 'தடுப்பு சுகாதாரம்', keys: /prevent|screening|check.?up|தடுப்பு|பரிசோதனை/i,
+    pointsEn: ['Adults 30+ can get free screening for BP, diabetes and common cancers at Government health centres (Ayushman Arogya Mandir).', 'Wash hands, use safe water, and keep surroundings free of stagnant water (prevents dengue).', 'Keep vaccinations up to date.', 'Avoid tobacco and limit alcohol.'],
+    pointsTa: ['30 வயதுக்கு மேற்பட்டோருக்கு அரசு சுகாதார நிலையங்களில் BP, சர்க்கரை, புற்றுநோய் இலவச பரிசோதனை.', 'கைகழுவுதல், சுத்தமான நீர், தேங்கிய நீர் இல்லாமல் வைத்தல் (டெங்கு தடுப்பு).', 'தடுப்பூசிகளை முறையாகப் போடுங்கள்.', 'புகையிலை, மதுவைத் தவிர்க்கவும்.'],
+    sources: [SRC.MOHFW, SRC.WHO], prepared: P },
+  { id: 'schemes', icon: '🏛️', en: 'Government healthcare schemes', ta: 'அரசு சுகாதாரத் திட்டங்கள்', keys: /scheme|insurance|pmjay|ayushman|abha|காப்பீடு|திட்டம்|cmchis/i,
+    pointsEn: ['Ayushman Bharat PM-JAY provides health cover for eligible families at empanelled hospitals.', 'Tamil Nadu residents may be eligible for the CM Comprehensive Health Insurance Scheme.', 'ABHA (Ayushman Bharat Health Account) lets you keep digital health records with consent.', 'eSanjeevani offers free government telemedicine consultations.', 'Check eligibility only on official websites or at a Government facility.'],
+    pointsTa: ['ஆயுஷ்மான் பாரத் PM-JAY – தகுதியான குடும்பங்களுக்கு மருத்துவக் காப்பீடு.', 'தமிழ்நாட்டு மக்களுக்கு முதலமைச்சரின் விரிவான மருத்துவக் காப்பீட்டுத் திட்டம்.', 'ABHA – ஒப்புதலுடன் டிஜிட்டல் சுகாதாரப் பதிவுகள்.', 'eSanjeevani – இலவச அரசு தொலை மருத்துவ ஆலோசனை.', 'தகுதியை அதிகாரப்பூர்வ இணையதளங்களில் மட்டும் சரிபார்க்கவும்.'],
+    sources: [SRC.PMJAY, SRC.CMCHIS, SRC.ABDM, SRC.ESANJ], prepared: P },
+]
+export const retrieve = (q: string) => TOPICS.filter((t) => t.keys.test(q))
